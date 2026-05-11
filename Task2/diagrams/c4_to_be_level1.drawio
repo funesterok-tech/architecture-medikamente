@@ -1,0 +1,64 @@
+<mxfile host="65bd71144e">
+    <diagram name="C4 To-Be, уровень 1" id="c4-to-be-l1-medikamente">
+        <mxGraphModel dx="1986" dy="598" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="C4, уровень 1 — «Медикаменте» To-Be" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontStyle=1" parent="1" vertex="1">
+                    <mxGeometry x="40" y="20" width="520" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="patient" value="Пациент&#10;(веб / мобильный ЛК)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="-300" y="148" width="160" height="64" as="geometry"/>
+                </mxCell>
+                <mxCell id="employee" value="Сотрудник «Медикаменте»&#10;(ресепшен, врач, касса, бухгалтерия, склад)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="-310" y="268" width="200" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="platform" value="&lt;b&gt;Цифровая платформа «Медикаменте»&lt;/b&gt;&lt;br&gt;&lt;br&gt;To-Be: портал пациента, портал сотрудника,&lt;br&gt;EMR/медданные, CRM, платёжный шлюз,&lt;br&gt;IAM/ABAC, каталог и теги, аудит,&lt;br&gt;интеграции (лаборатория, 1С, банк)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="120" width="380" height="220" as="geometry"/>
+                </mxCell>
+                <mxCell id="lab" value="Лаборатория анализов&#10;(внешний API)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1020" y="94" width="180" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="onec" value="1С:Предприятие&#10;(учёт, кадры, налоги)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1020" y="194" width="180" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="bank" value="Банк / эквайринг&#10;(платёжный провайдер)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1020" y="294" width="180" height="72" as="geometry"/>
+                </mxCell>
+                <mxCell id="e_patient_platform" value="HTTPS, OAuth2/OIDC&#10;запись, согласия, свои данные" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="patient" target="platform" edge="1">
+                    <mxGeometry x="-0.3191" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="150" y="180"/>
+                            <mxPoint x="150" y="230"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_employee_platform" value="HTTPS портал сотрудника&#10;RBAC/ABAC" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="employee" target="platform" edge="1">
+                    <mxGeometry x="-0.4273" y="4" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="150" y="304"/>
+                            <mxPoint x="150" y="230"/>
+                        </Array>
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_platform_lab" value="API, Privacy Gateway&#10;без cross-patient" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="platform" target="lab" edge="1">
+                    <mxGeometry x="0.5909" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_platform_onec" value="интеграция, минимизация&lt;br&gt;&amp;nbsp;полей аудит" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="platform" target="onec" edge="1">
+                    <mxGeometry x="0.5294" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="e_platform_bank" value="платёжный шлюз&#10;токены / статусы" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" parent="1" source="platform" target="bank" edge="1">
+                    <mxGeometry x="0.5908" relative="1" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
